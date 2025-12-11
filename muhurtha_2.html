@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Muhurthaa — Photography Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --slide-transition: 1500ms;
+      --slide-interval: 5000ms;
+    }
+
+    html,body { height: 100%; margin: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; scroll-behavior: smooth; background: #000; }
+
+    /* HERO */
+    #home { position: relative; height: 100vh; display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; overflow:hidden; }
+    /* background slides (created dynamically) */
+    .bg-slide {
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transform: scale(1.03);
+      transition: opacity var(--slide-transition) ease-in-out, transform 8s ease-in-out;
+      will-change: opacity, transform;
+      z-index: 0;
+    }
+    .bg-slide.active { opacity:1; transform: scale(1.08); }
+
+    /* overlay to keep text readable */
+    #home::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55));
+      z-index:1;
+    }
+
+    #home .container { position:relative; z-index:2; animation: heroFade 900ms ease-in-out; }
+    @keyframes heroFade { from { opacity:0; transform: translateY(10px);} to {opacity:1; transform:none;} }
+
+    /* Portfolio */
+    .portfolio-card { position:relative; overflow:hidden; border-radius:12px; cursor:pointer; transition: transform .3s ease, box-shadow .3s ease; }
+    .portfolio-card img { width:100%; height:auto; display:block; transition: transform .5s ease; }
+    .portfolio-card:hover img { transform: scale(1.06); }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+    .portfolio-card::after {
+      content: attr(data-title);
+      position:absolute; left:0; right:0; bottom:0; padding:10px;
+      background: rgba(0,0,0,0.55); color:#fff; text-align:center; font-weight:600; opacity:0; transition: opacity .25s;
+    }
+    .portfolio-card:hover::after { opacity:1; }
+
+    /* Contact */
+    #contact { position:relative; color:#fff; background: url('/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002535_Instagram.jpg') center/cover no-repeat; }
+    #contact::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.65); z-index:0; }
+    #contact .container { position:relative; z-index:1; }
+
+    .social-icons a { color:#fff; margin:0 8px; font-size:1.35rem; transition: color .2s; }
+    .social-icons a:hover { color:#0d6efd; }
+
+    /* Fade-in (scroll animation) */
+    .fade-in { opacity:0; transform: translateY(24px); transition: all .8s ease-in-out; will-change: transform, opacity; }
+    .fade-in.visible { opacity:1; transform: none; }
+
+    /* Make sure modal image looks good */
+    .modal-content img { border-radius: 10px; display:block; width:100%; height:auto; }
+
+    /* Utility responsive tweaks */
+    @media (max-width:576px) {
+      #home .display-3 { font-size:2rem; }
+      .navbar-brand img { height:48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home">
+        <!-- put your logo in images/ and rename here if needed -->
+        <img src="/home/hemanth/Documents/muhurthaa/Screenshot_20250917_171113_Instagram.jpg" alt="Muhurthaa Studios" height="60">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" aria-label="Hero banner">
+    <div class="container">
+      <h1 class="display-3 fw-bold">Make Your Pictures Into Paradise</h1>
+      <p class="lead mb-3">Professional photography for weddings, portraits, and events</p>
+      <a class="btn btn-primary btn-lg" href="#portfolio">View Portfolio</a>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="py-5 bg-light fade-in">
+    <div class="container">
+      <h2 class="text-center mb-4">My Work</h2>
+
+      <!-- filter -->
+      <div class="text-center mb-4">
+        <button class="btn btn-outline-dark mx-1 filter-btn active" data-filter="all">All</button>
+        <button class="btn btn-outline-dark mx-1 filter-btn" data-filter="wedding">Wedding</button>
+        <button class="btn btn-outline-dark mx-1 filter-btn" data-filter="portrait">Portrait</button>
+        <button class="btn btn-outline-dark mx-1 filter-btn" data-filter="event">Event</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 portfolio-item" data-category="wedding">
+          <div class="portfolio-card" data-title="Wedding Shoot">
+            <img src="/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002631_Instagram.jpg" alt="Wedding" loading="lazy">
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="portrait">
+          <div class="portfolio-card" data-title="Outdoor Portrait">
+            <img src="/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002614_Instagram.jpg" alt="Portrait" loading="lazy">
+          </div>
+        </div>
+
+        <div class="col-md-4 portfolio-item" data-category="event">
+          <div class="portfolio-card" data-title="Event Photography">
+            <img src="/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002508_Instagram (1).jpg" alt="Event" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5 text-center fade-in">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="lead mt-3">I’m a passionate photographer dedicated to capturing emotions, stories, and memories in the most beautiful way possible.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5 fade-in">
+    <div class="container text-center">
+      <h2>Contact Me</h2>
+      <p class="mb-1"><strong>Email:</strong> <a class="text-white" href="mailto:Muhurthaa84@gmail.com">Muhurthaa84@gmail.com</a></p>
+      <p class="mb-1"><strong>Phone:</strong> +91-7013281564</p>
+      <p class="mb-1"><strong>Location:</strong> Vizianagaram, Andhra Pradesh</p>
+
+      <div class="social-icons mt-3">
+        <a href="https://www.instagram.com/muhurthaa?igsh=aXl2ZDRuNXVxdnNv" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+        <a href="https://facebook.com/yourprofile" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0">
+        <div class="modal-body p-0">
+          <img id="lightboxImage" class="img-fluid rounded shadow" alt="Preview">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+      <p class="mb-0">&copy; 2025 Muhurthaa. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ========== CONFIG ========== */
+      const bgImages = ['/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002535_Instagram.jpg', '/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002546_Instagram.jpg', '/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002559_Instagram.jpg']; // put your hero images here
+      const slideInterval = 5000;    // ms between slide changes
+      const transitionMs = 1500;     // must match CSS transition
+
+      /* ========== PRELOAD BACKGROUNDS ========== */
+      bgImages.forEach(src => { const img = new Image(); img.src = src; });
+
+      /* ========== HERO SLIDES CREATION ========== */
+      const homeSection = document.getElementById('home');
+      let currentIndex = 0;
+      const slides = [];
+
+      // create slide elements and append
+      bgImages.forEach((src, i) => {
+        const s = document.createElement('div');
+        s.className = 'bg-slide';
+        s.style.backgroundImage = `url("${src}")`;
+        if (i === 0) s.classList.add('active'); // show first instantly
+        homeSection.appendChild(s);
+        slides.push(s);
+      });
+
+      // seamless loop function
+      function showNextSlide() {
+        if (slides.length <= 1) return;
+        const prev = slides[currentIndex];
+        const nextIndex = (currentIndex + 1) % slides.length;
+        const next = slides[nextIndex];
+
+        // start fade-in of next while prev still visible
+        next.classList.add('active');
+
+        // after transition finishes, remove active from prev (keeps continuous overlap)
+        setTimeout(() => {
+          prev.classList.remove('active');
+          currentIndex = nextIndex;
+        }, transitionMs - 50); // remove slightly before or at transition end
+      }
+
+      // start interval (small timeout gives the browser time to paint the first image)
+      setTimeout(() => {
+        // ensure immediate transition if user expects quick repeat
+        const intervalId = setInterval(showNextSlide, slideInterval);
+        // store interval on element if you want to clear later:
+        homeSection.dataset.slideshowInterval = intervalId;
+      }, 60);
+
+      /* ========== PORTFOLIO FILTER ========== */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.portfolio-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          items.forEach(it => {
+            const ok = (filter === 'all' || it.dataset.category === filter);
+            it.classList.toggle('d-none', !ok);
+          });
+        });
+      });
+
+      /* ========== LIGHTBOX ========== */
+      document.querySelectorAll('.portfolio-card img').forEach(img => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => {
+          const modalImg = document.getElementById('lightboxImage');
+          modalImg.src = img.src;
+          modalImg.alt = img.alt || 'Preview';
+          const modal = new bootstrap.Modal(document.getElementById('lightboxModal'), {});
+          modal.show();
+        });
+      });
+
+      /* ========== SCROLL ANIMATIONS (IntersectionObserver) ========== */
+      const faders = document.querySelectorAll('.fade-in');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target); // animate once
+            }
+          });
+        }, { threshold: 0.12 });
+        faders.forEach(f => obs.observe(f));
+      } else {
+        // fallback
+        faders.forEach(f => f.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Muhurthaa — Photography Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { background:#000; font-family:system-ui; scroll-behavior:smooth; }
+    html,body { margin:0; padding:0; }
+
+    /* HERO */
+    #home { height:100vh; position:relative; color:#fff; display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+    .bg-slide {
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      opacity:0; transition:opacity 1.5s ease-in-out;
+    }
+    .bg-slide.active { opacity:1; }
+
+    #home::after {
+      content:""; position:absolute; inset:0;
+      background:rgba(0,0,0,0.55);
+    }
+    #home .container { position:relative; z-index:2; }
+
+    /* Portfolio */
+    .portfolio-card { position:relative; overflow:hidden; border-radius:12px; cursor:pointer; }
+    .portfolio-card img { width:100%; transition:transform .4s; }
+    .portfolio-card:hover img { transform:scale(1.07); }
+
+    /* Lightbox Slider */
+    .slider-btn {
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(0,0,0,0.55); border:0;
+      padding:14px 18px; color:#fff;
+      border-radius:50%; font-size:24px;
+      cursor:pointer; transition:0.2s;
+      z-index:10;
+    }
+    .slider-btn:hover { background:rgba(0,0,0,0.8); }
+    .slider-btn.left { left:20px; }
+    .slider-btn.right { right:20px; }
+
+    /* Fade in */
+    .fade-in { opacity:0; transform:translateY(20px); transition:.8s; }
+    .fade-in.visible { opacity:1; transform:none; }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <img src="your-logo.jpg" alt="Logo" height="55">
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="bg-slide active" style="background-image:url('img1.jpg');"></div>
+  <div class="bg-slide" style="background-image:url('img2.jpg');"></div>
+  <div class="bg-slide" style="background-image:url('img3.jpg');"></div>
+
+  <div class="container">
+    <h1 class="display-4 fw-bold">Make Your Pictures Into Paradise</h1>
+    <p class="lead">Weddings • Pre-Wedding • Portraits • Events</p>
+    <a href="#portfolio" class="btn btn-primary btn-lg">View Portfolio</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-5 bg-light fade-in">
+  <div class="container">
+    <h2 class="text-center mb-4">My Work</h2>
+
+    <!-- CATEGORY DROPDOWN -->
+    <div class="text-center mb-4">
+      <select id="categorySelect" class="form-select w-auto d-inline-block">
+        <option value="all">All</option>
+
+        <option value="wedding">Wedding</option>
+        <option value="prewedding">— Pre Wedding</option>
+        <option value="prewedding_beach">—— Beach</option>
+        <option value="prewedding_vintage">—— Vintage</option>
+        <option value="prewedding_nature">—— Nature</option>
+
+        <option value="portraits">Portraits</option>
+        <option value="albums">Albums</option>
+
+        <option value="baby">Baby Shoots</option>
+        <option value="baby_newborn">— Newborn</option>
+        <option value="baby_3month">— 3 Months</option>
+        <option value="baby_6month">— 6 Months</option>
+        <option value="cake_smash">— Cake Smash</option>
+
+        <option value="events">Events</option>
+      </select>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- WEDDING PHOTOS -->
+      <div class="col-md-4 portfolio-item" data-category="wedding">
+        <div class="portfolio-card">
+          <img src="wedding1.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="col-md-4 portfolio-item" data-category="wedding">
+        <div class="portfolio-card">
+          <img src="wedding2.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- PRE-WEDDING BEACH -->
+      <div class="col-md-4 portfolio-item" data-category="prewedding_beach">
+        <div class="portfolio-card">
+          <img src="beach1.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- BABY SHOOTS -->
+      <div class="col-md-4 portfolio-item" data-category="baby_newborn">
+        <div class="portfolio-card">
+          <img src="newborn1.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- EVENTS -->
+      <div class="col-md-4 portfolio-item" data-category="events">
+        <div class="portfolio-card">
+          <img src="event1.jpg" alt="">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5 text-center fade-in">
+  <div class="container">
+    <h2>About Me</h2>
+    <p class="lead">Capturing emotions, memories, and stories with passion.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 fade-in text-center text-white" style="background:#111;">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:muhurthaa@gmail.com" class="text-white">muhurthaa@gmail.com</a></p>
+    <p>Phone: +91 7013281564</p>
+  </div>
+</section>
+
+<!-- LIGHTBOX SLIDER -->
+<div class="modal fade" id="categoryLightbox">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body text-center p-0 position-relative">
+
+        <img id="categoryImage" class="img-fluid rounded shadow">
+
+        <button id="prevBtn" class="slider-btn left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button id="nextBtn" class="slider-btn right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 Muhurthaa. All Rights Reserved.</p>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* HERO SLIDER */
+const slides = document.querySelectorAll('.bg-slide');
+let heroIndex = 0;
+setInterval(() => {
+  slides[heroIndex].classList.remove('active');
+  heroIndex = (heroIndex + 1) % slides.length;
+  slides[heroIndex].classList.add('active');
+}, 5000);
+
+/* CATEGORY FILTER */
+const categorySelect = document.getElementById('categorySelect');
+const items = document.querySelectorAll('.portfolio-item');
+
+categorySelect.addEventListener('change', () => {
+  const filter = categorySelect.value;
+  items.forEach(item => {
+    const match = (filter === 'all' || item.dataset.category === filter);
+    item.classList.toggle('d-none', !match);
+  });
+});
+
+/* CATEGORY LIGHTBOX SLIDER */
+let categoryImages = [];
+let currentIndex = 0;
+
+document.querySelectorAll(".portfolio-card img").forEach(img => {
+  img.addEventListener("click", () => {
+    const category = img.closest(".portfolio-item").dataset.category;
+
+    categoryImages = [...document.querySelectorAll(`.portfolio-item[data-category="${category}"] img`)]
+                      .map(i => i.src);
+
+    currentIndex = categoryImages.indexOf(img.src);
+
+    document.getElementById("categoryImage").src = categoryImages[currentIndex];
+
+    new bootstrap.Modal(document.getElementById("categoryLightbox")).show();
+  });
+});
+
+function showImage() {
+  document.getElementById("categoryImage").src = categoryImages[currentIndex];
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  currentIndex = (currentIndex + 1) % categoryImages.length;
+  showImage();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  currentIndex = (currentIndex - 1 + categoryImages.length) % categoryImages.length;
+  showImage();
+});
+
+/* FADE-IN OBSERVER */
+const faders = document.querySelectorAll('.fade-in');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .2 });
+
+faders.forEach(f => obs.observe(f));
+
+</script>
+
+</body>
+</html>
+

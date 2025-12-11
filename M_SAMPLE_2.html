@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muhurthaa — Photography Portfolio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:#000; color:#fff; }
+
+    /* HERO */
+    #home { position: relative; height: 100vh; display:flex; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+    #home::after { content:""; position:absolute; inset:0; background: rgba(0,0,0,0.55); z-index:1; }
+    #home .container { position: relative; z-index:2; }
+    .bg-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition: opacity 1.5s ease-in-out; }
+    .bg-slide.active { opacity:1; }
+
+    /* Portfolio */
+    #portfolio { padding:80px 0; background:#111; }
+    .portfolio-item { margin-bottom:30px; cursor:pointer; position:relative; text-align:center; }
+    .portfolio-item img { width:100%; border-radius:12px; transition: transform .3s; }
+    .portfolio-item img:hover { transform: scale(1.05); }
+    .filter-btn { margin:0 5px; }
+    .d-none { display:none !important; }
+
+    /* See More Overlay */
+    .see-more { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); color:#fff; font-size:1rem; background:rgba(0,0,0,0.5); padding:5px 10px; border-radius:5px; text-decoration:none; opacity:0; transition: opacity .3s; }
+    .portfolio-item:hover .see-more { opacity:1; }
+
+    /* Subcategory Title */
+    .subcategory-title { margin-top:10px; font-weight:bold; font-size:1.1rem; color:#fff; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:flex; justify-content:center; align-items:center; visibility:hidden; opacity:0; transition: opacity .3s; z-index:9999; }
+    .lightbox.active { visibility:visible; opacity:1; }
+    .lightbox img { max-width:90%; max-height:80%; border-radius:10px; }
+    .lightbox .close, .lightbox .prev, .lightbox .next {
+      position:absolute; color:#fff; font-size:2rem; cursor:pointer; user-select:none; top:50%; transform:translateY(-50%);
+    }
+    .lightbox .close { top:10%; right:5%; transform:none; }
+    .lightbox .prev { left:2%; }
+    .lightbox .next { right:2%; }
+
+    /* Book Us Section */
+    #book { background:#111; color:#fff; }
+    #book .btn-lg { padding: 0.75rem 2rem; font-size: 1.25rem; }
+
+    /* Google Map */
+    #map { width:100%; height:400px; border-radius:12px; }
+
+    @media (max-width:576px){ .navbar-brand img { height:48px; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <img src="/home/hemanth/Documents/muhurthaa/Screenshot_20250917_171113_Instagram.jpg" alt="Muhurthaa Studios" height="60">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#book">Book Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container">
+    <h1 class="display-3 fw-bold">Make Your Pictures Into Paradise</h1>
+    <p class="lead mb-3">Professional photography for weddings, portraits, and events</p>
+    <a class="btn btn-primary btn-lg" href="#portfolio">View Portfolio</a>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio">
+  <div class="container">
+    <h2 class="text-center mb-4">My Work</h2>
+
+    <!-- Category Filters -->
+    <div class="text-center mb-4">
+      <button class="btn btn-outline-light filter-btn active" data-filter="all">All</button>
+      <button class="btn btn-outline-light filter-btn" data-filter="wedding">Wedding</button>
+      <button class="btn btn-outline-light filter-btn" data-filter="portrait">Portraits</button>
+      <button class="btn btn-outline-light filter-btn" data-filter="baby">Baby Shoots</button>
+      <button class="btn btn-outline-light filter-btn" data-filter="event">Events</button>
+    </div>
+
+    <div class="row" id="portfolio-items">
+      <!-- Portfolio items inserted dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <span class="prev">&#10094;</span>
+  <span class="next">&#10095;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- BOOK US SECTION -->
+<section id="book" class="py-5 text-center">
+  <div class="container">
+    <h2>Book Us</h2>
+    <p class="lead mb-3">
+      Since 2011, our dedicated team of 25 artists has been trusted by over 2,000 brides and grooms. 
+      Available in every city in India and worldwide, we’ve been fulfilling wedding dreams globally for over years.
+    </p>
+    <p class="lead mb-4">Fill in your details and we will connect with you via WhatsApp.</p>
+    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#bookModal">Book Now</button>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Booking Form</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="bookingForm">
+          <div class="mb-3">
+            <label for="name" class="form-label">Your Name*</label>
+            <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone Number*</label>
+            <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
+          </div>
+          <div class="mb-3">
+            <label for="date" class="form-label">Wedding Date*</label>
+            <input type="date" class="form-control" id="date" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Optional Message</label>
+            <textarea class="form-control" id="message" rows="3" placeholder="Any additional info..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GOOGLE MAP SECTION -->
+<section id="location" class="py-5 text-center">
+  <div class="container">
+    <h2>Our Studio Location</h2>
+    <p class="lead mb-4">Visit our studio in Vizianagaram, Andhra Pradesh</p>
+    <div id="map"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5 text-center" style="background:#111;">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <p><strong>Email:</strong> <a class="text-white" href="mailto:Muhurthaa84@gmail.com">Muhurthaa84@gmail.com</a></p>
+    <p><strong>Phone:</strong> +91-7013281564</p>
+    <p><strong>Location:</strong> Vizianagaram, Andhra Pradesh</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-3" style="background:#000;">
+  <p class="mb-0">&copy; 2025 Muhurthaa. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Hero Slider, Portfolio Filter, Lightbox -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Hero Slider
+  const slides = [
+    '/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002535_Instagram.jpg',
+    '/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002546_Instagram.jpg',
+    '/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002559_Instagram.jpg'
+  ];
+  let idx = 0;
+  const home = document.getElementById('home');
+  slides.forEach((src, i) => {
+    const s = document.createElement('div');
+    s.className = 'bg-slide' + (i===0 ? ' active' : '');
+    s.style.backgroundImage = `url('${src}')`;
+    home.appendChild(s);
+  });
+  setInterval(() => {
+    document.querySelectorAll('.bg-slide').forEach((s,i) => s.classList.remove('active'));
+    idx = (idx+1) % slides.length;
+    document.querySelectorAll('.bg-slide')[idx].classList.add('active');
+  }, 5000);
+
+  // Portfolio Data
+  const subcategoriesData = {
+    wedding: [
+      { title:"Hindu Wedding", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002631_Instagram.jpg","https://via.placeholder.com/300x200?text=Hindu+2"] },
+      { title:"Christian Wedding", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002635_Instagram.jpg","https://via.placeholder.com/300x200?text=Christian+2"] },
+      { title:"Muslim Wedding", images:["https://via.placeholder.com/300x200?text=Muslim+1","https://via.placeholder.com/300x200?text=Muslim+2"] },
+      { title:"Engagement", images:["https://via.placeholder.com/300x200?text=Engagement+1","https://via.placeholder.com/300x200?text=Engagement+2"] },
+      { title:"Reception", images:["https://via.placeholder.com/300x200?text=Reception+1","https://via.placeholder.com/300x200?text=Reception+2"] },
+      { title:"Pre-Wedding", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002640_Instagram.jpg","https://via.placeholder.com/300x200?text=PreWedding+2"] }
+    ],
+    portrait: [
+      { title:"Portraits", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002614_Instagram.jpg","https://via.placeholder.com/300x200?text=Portrait+2"] }
+    ],
+    baby: [
+      { title:"Birthday Events", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002645_Instagram.jpg","https://via.placeholder.com/300x200?text=Birthday+2"] }
+    ],
+    event: [
+      { title:"Events", images:["/home/hemanth/Documents/muhurthaa/Screenshot_20250917_002508_Instagram (1).jpg","https://via.placeholder.com/300x200?text=Event+2"] }
+    ]
+  };
+
+  const portfolioContainer = document.getElementById('portfolio-items');
+  const allCategories = Object.keys(subcategoriesData);
+
+  function renderPortfolio(filter='all') {
+    portfolioContainer.innerHTML = '';
+    let categoriesToShow = filter==='all' ? allCategories : [filter];
+    categoriesToShow.forEach(cat=>{
+      subcategoriesData[cat].forEach(subcat=>{
+        const div = document.createElement('div');
+        div.className = 'col-md-4 portfolio-item';
+        div.dataset.category = cat;
+        div.dataset.images = JSON.stringify(subcat.images); // save all images for lightbox
+        div.innerHTML = `
+          <div class="position-relative">
+            <img src="${subcat.images[0]}" alt="${subcat.title}">
+            <a class="see-more">See More</a>
+          </div>
+          <div class="subcategory-title">${subcat.title}</div>
+        `;
+        portfolioContainer.appendChild(div);
+      });
+    });
+    initLightbox(); // bind lightbox events
+  }
+
+  // Filter buttons
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio(btn.dataset.filter);
+    });
+  });
+
+  renderPortfolio(); // initial render
+
+  // Lightbox
+  let lightbox = document.getElementById('lightbox');
+  let lightboxImg = document.getElementById('lightbox-img');
+  let currentIndex = 0;
+  let currentImages = [];
+
+  function initLightbox() {
+    const items = document.querySelectorAll('.portfolio-item');
+    items.forEach((item)=>{
+      item.addEventListener('click', ()=>{
+        currentImages = JSON.parse(item.dataset.images);
+        currentIndex = 0;
+        lightboxImg.src = currentImages[currentIndex];
+        lightbox.classList.add('active');
+      });
+    });
+  }
+
+  document.querySelector('.close').addEventListener('click', ()=>lightbox.classList.remove('active'));
+  document.querySelector('.prev').addEventListener('click', ()=>{
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    lightboxImg.src = currentImages[currentIndex];
+  });
+  document.querySelector('.next').addEventListener('click', ()=>{
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    lightboxImg.src = currentImages[currentIndex];
+  });
+
+});
+</script>
+
+<!-- WhatsApp Booking Form -->
+<script>
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = encodeURIComponent(document.getElementById('name').value);
+  const phone = encodeURIComponent(document.getElementById('phone').value);
+  const date = encodeURIComponent(document.getElementById('date').value);
+  const message = encodeURIComponent(document.getElementById('message').value);
+  const whatsappNumber = "917013281564";
+  let text = `Hello! I would like to book a photography session.\nName: ${name}\nPhone: ${phone}\nWedding Date: ${date}`;
+  if(message) text += `\nMessage: ${message}`;
+  window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+});
+</script>
+
+<!-- Google Maps -->
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap&v=weekly">
+</script>
+<script>
+function initMap() {
+  const studio = { lat: 18.1166, lng: 83.3953 }; 
+  const map = new google.maps.Map(document.getElementById("map"), {
+    center: studio,
+    zoom: 15,
+    mapTypeControl: false,
+    streetViewControl: false,
+    fullscreenControl: false,
+  });
+  const marker = new google.maps.Marker({ position: studio, map: map, title:"Muhurthaa Studio" });
+}
+</script>
+
+</body>
+</html>
+
